@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء QR Code</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <h1>إنشاء رمز الاستجابة السريعة (QR Code)</h1>
+    <input type="text" id="nameInput" placeholder="أدخل الاسم">
+    <input type="tel" id="phoneInput" placeholder="أدخل رقم الهاتف">
+    <button onclick="generateQRCode()">إنشاء QR Code</button>
+    <br><br>
+    <div id="qrcode"></div> <button onclick="saveQRCode()" id="saveBtn" style="display:none;">حفظ على الهاتف</button>
+    <p><a href="page2.html">الانتقال إلى صفحة المسح</a></p>
+
+    <script>
+        function generateQRCode() {
+            // كود JavaScript لتوليد الـ QR Code
+            var name = document.getElementById('nameInput').value;
+            var phone = document.getElementById('phoneInput').value;
+            var data = "الاسم: " + name + ", الهاتف: " + phone;
+
+            var qrcodeContainer = document.getElementById("qrcode");
+            qrcodeContainer.innerHTML = ""; // مسح القديم
+            
+            // تهيئة وتوليد الـ QR Code باستخدام qrcode.js
+            new QRCode(qrcodeContainer, {
+                text: data,
+                width: 200,
+                height: 200
+            });
+            document.getElementById('saveBtn').style.display = 'block';
+        }
+
+        function saveQRCode() {
+            // كود JavaScript لحفظ الصورة
+            var canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                var image = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
+                var link = document.createElement('a');
+                link.download = 'qrcode_' + Date.now() + '.png';
+                link.href = image;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+    </script>
+</body>
+</html>
